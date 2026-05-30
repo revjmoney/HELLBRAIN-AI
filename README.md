@@ -8,6 +8,14 @@ the game window on request.
 > free/libre **Freedoom** assets bundled with VizDoom, so there's nothing to buy
 > and nothing to gate — just install and go.
 
+## Status & requirements
+
+- **Experimental R&D** — results aren't guaranteed and training is slow (expect
+  hours of wall-clock before it looks good).
+- **Python 3.10+** · **OS:** Windows / Linux / macOS.
+- **GPU optional** — trains on CPU; an NVIDIA GPU with a CUDA `torch` build is much
+  faster, and it auto-falls back to CPU if CUDA isn't available.
+
 ## Setup
 
 ```bash
@@ -42,6 +50,12 @@ SCENARIO = "deadly_corridor"   # basic | defend_the_center | deadly_corridor |
 - `train.py` — game-agnostic PPO `CnnPolicy` trainer (shared across all HELLBRAIN
   game branches).
 - `config.py` — all tunables.
+
+## Limitations & security
+
+- Reinforcement learning is sample-hungry — be patient.
+- Only load checkpoints you trained yourself; `PPO.load()` unpickles them. See
+  `SECURITY.md` on the `main` branch.
 
 ## 📺 Want it on stream?
 
