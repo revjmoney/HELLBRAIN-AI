@@ -1,25 +1,53 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
 .venv*/
 venv/
+env/
 
-# Training artifacts
+# Env / secrets / local overrides
+.env
+.env.*
+*.local
+
+# Training artifacts + model files
 checkpoints/
 *.zip
+*.pt
+*.pth
+*.ckpt
+*.onnx
 
-# Game ROMs + emulator data (COMMERCIAL / personal — never commit)
+# Game ROMs + emulator data (COMMERCIAL / personal -- never commit)
 roms/
 *.gb
 *.gbc
 *.sav
 *.state
 states/*.state
+*.bk2
+
+# Logs / temp / cache / databases
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+*.db
+*.sqlite*
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # VizDoom runtime
 _vizdoom.ini
 _vizdoom/
 
-# OS / editor
+# IDE / OS junk
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
 .claude/

@@ -7,6 +7,10 @@ the thing out — fumbling, then flailing, then (eventually) flexing. This repo 
 family of standalone trainers, **one per game, each on its own branch**, so you
 clone only the one you want.
 
+> **Status: experimental R&D.** These are research toys, not products. Training an
+> agent to play well takes a long time and good results aren't guaranteed. The
+> Street Fighter (`sf`) branch in particular is early/untested end-to-end.
+
 ```
 DOOM            an agent learning to survive VizDoom
 POKÉMON RED     an agent learning to explore Kanto, earn badges, level up
@@ -16,9 +20,9 @@ STREET FIGHTER  an agent learning to throw hands (via stable-retro)
 ## Pick your game (each branch is a complete, standalone project)
 
 ```bash
-git clone -b doom    <repo-url> hellbrain-doom
-git clone -b pokemon <repo-url> hellbrain-pokemon
-git clone -b sf      <repo-url> hellbrain-sf
+git clone -b doom    https://github.com/revjmoney/HELLBRAIN-AI.git hellbrain-doom
+git clone -b pokemon https://github.com/revjmoney/HELLBRAIN-AI.git hellbrain-pokemon
+git clone -b sf      https://github.com/revjmoney/HELLBRAIN-AI.git hellbrain-sf
 ```
 
 Each branch has its **own README** with exact setup + run steps. The short version
