@@ -1,13 +1,11 @@
 """
 pokemon_env.py
 --------------
-PyBoy (Game Boy) environment wrapper for our Pokémon Red RL agent — the
-Pokémon-edition counterpart to the original doom_env.py.
+PyBoy (Game Boy) environment wrapper for a Pokémon Red RL agent.
 
-It deliberately mirrors DoomEnv's public surface (same observation shape, a
-discrete action space, `render()` returning a full-res RGB frame, and a no-op
-`queue_scenario`) so the rest of HELLBRAIN — train.py, the dashboard, recorder,
-overlay and reel tooling — drives it unchanged.
+A standard Gymnasium env: a discrete action space, an observation of stacked
+grayscale frames, and `render()` returning a full-res RGB frame, so the shared
+`train.py` drives it unchanged.
 
 The agent sees a stack of 4 grayscale frames (160x120). Reward is the
 Whidden-style "make progress" signal: badges, party levels, story events,

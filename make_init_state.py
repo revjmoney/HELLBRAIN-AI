@@ -72,9 +72,11 @@ def main():
                     save_state(pyboy, out)
                     saved_flash = 90
                 elif e.key in KEYMAP:
-                    pyboy.button_press(KEYMAP[e.key]); held.add(e.key)
+                    pyboy.button_press(KEYMAP[e.key])
+                    held.add(e.key)
             elif e.type == pygame.KEYUP and e.key in KEYMAP:
-                pyboy.button_release(KEYMAP[e.key]); held.discard(e.key)
+                pyboy.button_release(KEYMAP[e.key])
+                held.discard(e.key)
 
         pyboy.tick(1, True)
 

@@ -6,6 +6,15 @@ leveling its party, all on its own.
 
 > This is the `pokemon` branch of the HELLBRAIN project family.
 
+## Status & requirements
+
+- **Experimental R&D** — results aren't guaranteed; training is slow (hours+).
+- **Python 3.10+** · **OS:** Windows / Linux / macOS.
+- **GPU optional** — trains on CPU, faster with a CUDA `torch` build (auto-falls
+  back to CPU).
+- `pip install -r requirements.txt` pulls in PyBoy + pygame (pygame is only used
+  by `make_init_state.py`).
+
 ## ⚠️ Bring your own ROM
 
 Pokémon Red is commercial Nintendo IP — **no ROM is included**. You supply your
@@ -47,6 +56,13 @@ Auto-resumes from the newest checkpoint. Ctrl-C any time.
 - `env_factory.py` / `train.py` / `config.py` — the shared trainer + tunables
   (`REWARD_W` is where you tune behavior).
 - `make_init_state.py` — one-time start-state maker.
+
+## Limitations & security
+
+- RL is sample-hungry — expect long runs before the agent looks competent.
+- RAM addresses target Pokémon Red (US, v1.0); other revisions may read wrong.
+- Only load checkpoints/states you created yourself (`PPO.load()` unpickles
+  checkpoints). See `SECURITY.md` on the `main` branch.
 
 ## 📺 Want it on stream?
 
