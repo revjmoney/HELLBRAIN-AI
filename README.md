@@ -1,65 +1,61 @@
-# HELLBRAIN
+# HELLBRAIN — POKÉMON RED
 
-**Reinforcement-learning agents that learn to play classic games from scratch.**
+A PPO agent that learns to play **Pokémon Red** from raw pixels via
+[PyBoy](https://github.com/Baekalfen/PyBoy) — exploring Kanto, earning badges, and
+leveling its party, all on its own.
 
-HELLBRAIN drops a PPO agent into a game with no instructions and lets it figure
-the thing out — fumbling, then flailing, then (eventually) flexing. This repo is a
-family of standalone trainers, **one per game, each on its own branch**, so you
-clone only the one you want.
+> This is the `pokemon` branch of the HELLBRAIN project family.
 
-```
-DOOM            an agent learning to survive VizDoom
-POKÉMON RED     an agent learning to explore Kanto, earn badges, level up
-STREET FIGHTER  an agent learning to throw hands (via stable-retro)
-```
+## ⚠️ Bring your own ROM
 
-## Pick your game (each branch is a complete, standalone project)
+Pokémon Red is commercial Nintendo IP — **no ROM is included**. You supply your
+own legally-owned `PokemonRed.gb`, and `train.py` requires `--allow-commercial`
+so running it is a deliberate, explicit choice.
 
-```bash
-git clone -b doom    <repo-url> hellbrain-doom
-git clone -b pokemon <repo-url> hellbrain-pokemon
-git clone -b sf      <repo-url> hellbrain-sf
-```
-
-Each branch has its **own README** with exact setup + run steps. The short version
-is always the same three beats:
+## Setup
 
 ```bash
 pip install -r requirements.txt
-# (commercial games: drop in your own legally-owned ROM — see the branch README)
-python train.py            # add --allow-commercial for Pokémon / Street Fighter
 ```
 
-Training prints progress to your terminal and checkpoints to `checkpoints/`. Add
-`--render` to watch the game's own window while it learns.
+1. Put your ROM at `roms/PokemonRed.gb` (or edit `ROM_PATH` in `config.py`).
+2. **Make a start state** — the agent can't navigate the intro/name-entry, so you
+   play past it once:
+   ```bash
+   python make_init_state.py
+   ```
+   Play until you can walk around freely (ideally just after your first Pokémon),
+   then press **F5** (or close the window). It saves `states/init.state`.
+   Controls: arrows move · Z = A · X = B · Enter = Start · R-Shift = Select.
 
-## What's shared across every branch
+## Run
 
-- A lean, game-agnostic `train.py` (PPO `CnnPolicy`, auto-resume from the newest
-  checkpoint, plain stdout progress — no GUI required).
-- A tiny `env_factory.py` that hands the trainer the right environment.
-- A `config.py` you can actually read in 30 seconds.
+```bash
+python train.py --allow-commercial            # train (terminal progress + checkpoints/)
+python train.py --allow-commercial --render   # also open the Game Boy window
+```
 
-No telemetry, no accounts, no cloud. It runs on your box. Bring your own ROMs for
-the commercial titles (DOOM uses the free/libre Freedoom assets, so it just runs).
+Auto-resumes from the newest checkpoint. Ctrl-C any time.
 
-## 📺 Want the broadcast kit?
+## How it fits together
 
-These trainers run great bare. But the part that turns *"an AI is training"* into
-*an actual show* — the **HELLBRAIN Stream Kit** — lives separately:
+- `pokemon_env.py` — Gymnasium wrapper around PyBoy. Obs = 4 stacked grayscale
+  frames (160x120); actions = up/down/left/right/A/B/Start. Reward is a Whidden-
+  style progress signal (badges, party levels, story events, Pokédex, exploration).
+- `pokemon_ram.py` — **Pokémon Red (US, v1.0)** RAM map + readers. If values look
+  wrong (levels > 100, badges > 8), your ROM revision differs — adjust here.
+- `env_factory.py` / `train.py` / `config.py` — the shared trainer + tunables
+  (`REWARD_W` is where you tune behavior).
+- `make_init_state.py` — one-time start-state maker.
 
-> live OBS-ready dashboard · real-time stat panels · reward/score graphs ·
-> scrolling event ticker · swappable themes · **automatic highlight clipping** ·
-> instant replay · one-click highlight-reel builder.
+## 📺 Want it on stream?
 
-It's available for a **small, negotiable fee** — more if you want a custom skin,
-custom graphics, or a brand-new game brought online and wired up end-to-end.
+The **HELLBRAIN Stream Kit** (live OBS dashboard, stat panels, reward/level
+graphs, automatic milestone clips for NEW BADGE / NEW AREA, instant replay, reel
+builder, swappable themes) is a separate add-on — available for a small,
+negotiable fee, including custom skins or wiring up a brand-new game.
 
-📧 **therealrevjmoney@gmail.com**
+📧 **therealrevjmoney@gmail.com** — *Rev. J. Money. I teach the machines to fight
+so you don't have to.* 😉
 
-*Built by Rev. J. Money. I teach the machines to fight so you don't have to.* 😉
-
-## License
-
-MIT (see `LICENSE`). Use it, fork it, ship it. The Stream Kit is a separate,
-proprietary add-on — that's the part that keeps the lights on.
+MIT licensed (training code only). See `LICENSE`.

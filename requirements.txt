@@ -1,0 +1,7 @@
+stable-baselines3>=2.0
+torch
+gymnasium
+numpy
+opencv-python
+pyboy>=2.0
+pygame
