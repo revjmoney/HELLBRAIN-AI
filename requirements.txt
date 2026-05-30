@@ -1,0 +1,6 @@
+stable-baselines3>=2.0
+torch
+gymnasium
+numpy
+opencv-python
+vizdoom
