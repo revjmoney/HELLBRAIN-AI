@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# Training artifacts
+checkpoints/
+*.zip
+
+# Game ROMs + emulator data (COMMERCIAL / personal — never commit)
+roms/
+*.gb
+*.gbc
+*.sav
+*.state
+states/*.state
+
+# VizDoom runtime
+_vizdoom.ini
+_vizdoom/
+
+# OS / editor
+.DS_Store
+.claude/
