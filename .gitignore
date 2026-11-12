@@ -51,3 +51,7 @@ _vizdoom/
 .DS_Store
 Thumbs.db
 .claude/
+
+# User-supplied custom WADs (keep the README only)
+custom/*.wad
+custom/*.cfg
