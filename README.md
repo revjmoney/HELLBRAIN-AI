@@ -44,6 +44,11 @@ Training prints progress to your terminal and checkpoints to `checkpoints/`. Add
 - A tiny `env_factory.py` that hands the trainer the right environment.
 - A `config.py` you can actually read in 30 seconds.
 
+**DOOM has moved ahead of the pack:** the `doom` branch now runs recurrent PPO
+(an LSTM with memory), shaped and capped rewards, a six-level curriculum promoted
+by held-out evaluation, parallel workers and regression tests. See that branch's
+README. Pokémon and Street Fighter still use the lean `CnnPolicy` trainer above.
+
 No telemetry, no accounts, no cloud. It runs on your box. Bring your own ROMs for
 the commercial titles (DOOM uses the free/libre Freedoom assets, so it just runs).
 
